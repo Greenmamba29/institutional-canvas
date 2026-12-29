@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { KpiCard } from "@/components/shared/KpiCard";
 import {
   usePriceIndicators,
   type PriceIndicator,
@@ -10,9 +9,7 @@ import {
   TrendingUp,
   TrendingDown,
   BarChart3,
-  Globe,
   Activity,
-  Zap,
   Globe2,
   ShieldCheck,
   Loader2,
@@ -280,33 +277,6 @@ export default function Analytics() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* KPI Row */}
-        <div className="grid lg:grid-cols-3 gap-4">
-          <KpiCard
-            title="Global Material Volume"
-            value="$2.4B"
-            change={8.5}
-            changeLabel="vs last month"
-            icon={Globe}
-            variant="primary"
-          />
-          <KpiCard
-            title="Active Suppliers"
-            value="89"
-            change={12}
-            changeLabel="new this quarter"
-            icon={Zap}
-            variant="success"
-          />
-          <KpiCard
-            title="Avg. Transaction Size"
-            value="$4.2M"
-            change={-2.3}
-            changeLabel="vs last month"
-            icon={BarChart3}
-          />
         </div>
 
         {/* Price Trend Chart */}

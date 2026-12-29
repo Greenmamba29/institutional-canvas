@@ -22,23 +22,23 @@ export function WelcomeStep({ userEmail, onContinue, onLogout }: WelcomeStepProp
   const highlights = [
     {
       icon: <Globe className="h-5 w-5" />,
-      title: 'Global Network',
-      description: '500+ verified suppliers across 40 countries',
+      title: 'Buyers and sellers',
+      description: 'Find companies that trade battery materials',
     },
     {
       icon: <Shield className="h-5 w-5" />,
-      title: 'Enterprise Security',
-      description: 'SOC 2 compliant with end-to-end encryption',
+      title: 'Private by default',
+      description: 'Your records are visible to your organization only',
     },
     {
       icon: <Zap className="h-5 w-5" />,
-      title: 'AI-Powered',
-      description: 'Smart matching and price forecasting',
+      title: 'Requests for quote',
+      description: 'Say what you need and compare the replies',
     },
     {
       icon: <TrendingUp className="h-5 w-5" />,
-      title: '$2B+ Traded',
-      description: 'Trusted by Fortune 500 companies',
+      title: 'Deals and paperwork',
+      description: 'Track each order and its chain of custody',
     },
   ];
 
@@ -61,7 +61,7 @@ export function WelcomeStep({ userEmail, onContinue, onLogout }: WelcomeStepProp
           Welcome to <span className="text-gradient-primary">LithiumBuy</span>
         </h1>
         <p className="text-muted-foreground text-lg mb-2">
-          The world's premier B2B lithium marketplace
+          Set up your company to start buying and selling
         </p>
         {userEmail && (
           <p className="text-sm text-muted-foreground">

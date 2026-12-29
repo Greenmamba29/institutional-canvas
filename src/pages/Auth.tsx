@@ -1,13 +1,15 @@
 import { useState, useEffect, forwardRef, useMemo } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
-import { Sparkles, Shield, Zap, Globe, Loader2, KeyRound, CheckCircle2, XCircle } from 'lucide-react';
+import { Loader2, KeyRound, CheckCircle2, XCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import gradedPack from '@/assets/landing/pack-graded.webp';
+import '@/components/landing/landing.css';
 
 // Google icon SVG component
 const GoogleIcon = forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>((props, ref) => (
@@ -28,11 +30,6 @@ const AppleIcon = forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>((prop
 ));
 AppleIcon.displayName = 'AppleIcon';
 
-const DEMO_CREDENTIALS = {
-  email: 'demo@lithiumbuy.com',
-  password: 'Demo@Lithium2024!',
-};
-
 // Email validation
 const isValidEmail = (email: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -49,7 +46,7 @@ const getPasswordStrength = (pw: string): PasswordStrength => {
 
   if (score <= 2) return { label: 'Weak', value: 33, color: 'bg-destructive' };
   if (score <= 3) return { label: 'Medium', value: 66, color: 'bg-yellow-500' };
-  return { label: 'Strong', value: 100, color: 'bg-green-500' };
+  return { label: 'Strong', value: 100, color: 'bg-emerald-700' };
 };
 
 const getAuthErrorMessage = (error: any): string => {
@@ -74,7 +71,7 @@ export default function Auth() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [session, setSession] = useState<any>(null);
   const [emailTouched, setEmailTouched] = useState(false);
-  const [loadingStates, setLoadingStates] = useState({ form: false, google: false, apple: false, demo: false });
+  const [loadingStates, setLoadingStates] = useState({ form: false, google: false, apple: false });
   const navigate = useNavigate();
   const location = useLocation();
   const { toast } = useToast();
@@ -126,7 +123,7 @@ export default function Auth() {
         const { error, data } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/auth` } });
         if (error) throw error;
         if (data.session) {
-          toast({ title: '🎉 Account created!', description: 'Welcome to LithiumBuy. Redirecting to onboarding...' });
+          toast({ title: 'Account created', description: 'Welcome to LithiumBuy. Redirecting to onboarding...' });
           sessionStorage.setItem('is_new_user', 'true');
           setTimeout(() => navigate('/onboarding', { replace: true }), 2000);
         } else {
@@ -182,91 +179,23 @@ export default function Auth() {
     }
   };
 
-  const handleDemoLogin = async () => {
-    setEmail(DEMO_CREDENTIALS.email); setPassword(DEMO_CREDENTIALS.password);
-    if (isSignUp) { toast({ title: 'Demo credentials filled', description: 'Click "Create Account" to sign up with the demo account.' }); return; }
-    setLoading('demo', true);
-    try {
-      const { error: signInError } = await supabase.auth.signInWithPassword({ email: DEMO_CREDENTIALS.email, password: DEMO_CREDENTIALS.password });
-      if (signInError) {
-        if (signInError.message?.includes('Invalid login credentials')) {
-          const { error: signUpError, data } = await supabase.auth.signUp({ email: DEMO_CREDENTIALS.email, password: DEMO_CREDENTIALS.password, options: { emailRedirectTo: `${window.location.origin}/auth` } });
-          if (signUpError) throw signUpError;
-          if (data.session) { toast({ title: 'Demo account created!', description: 'Welcome to LithiumBuy. Redirecting...' }); }
-          else { toast({ title: 'Demo account created', description: 'Please check email to confirm.', duration: 8000 }); }
-        } else throw signInError;
-      } else { toast({ title: 'Welcome back!', description: 'Signed in with demo account.' }); }
-    } catch (error: any) {
-      console.error('Demo login error:', error);
-      toast({ title: 'Demo login failed', description: getAuthErrorMessage(error), variant: 'destructive' });
-    } finally { setLoading('demo', false); }
-  };
-
-  const features = [
-    { icon: Shield, title: 'Enterprise Security', description: 'Bank-grade encryption and compliance for every transaction' },
-    { icon: Zap, title: 'Lithium Recycling', description: 'Advanced marketplace for black mass and closed-loop battery materials' },
-    { icon: Globe, title: 'Global Marketplace', description: 'Connect with verified suppliers and buyers worldwide' },
-  ];
-
   return (
-    <div className="min-h-screen bg-background flex">
-      {/* Left Panel - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-accent/10" />
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `linear-gradient(hsl(var(--border)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px)`,
-            backgroundSize: '64px 64px',
-          }} />
+    <div className="lb-public flex min-h-screen">
+      <aside className="hidden flex-col justify-between bg-[hsl(var(--lb-graphite))] p-12 text-[hsl(var(--lb-paper))] lg:flex lg:w-1/2">
+        <Link to="/" className="lb-display text-2xl">LithiumBuy</Link>
+        <div>
+          <img src={gradedPack} alt="" className="mb-10 w-full max-w-xl" width={1200} height={734} />
+          <h2 className="lb-display max-w-[16ch] text-4xl">Every lot graded before it goes on sale.</h2>
+          <p className="mt-4 max-w-md text-lg text-white/70">Manage your listings, bids and paperwork in one place.</p>
         </div>
-        <div className="relative z-10 flex flex-col justify-between p-12 w-full">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 rounded-xl bg-gradient-gold"><Sparkles className="h-6 w-6 text-accent-foreground" /></div>
-              <div>
-                <h1 className="text-2xl font-bold tracking-tight">LithiumBuy</h1>
-                <p className="text-xs text-muted-foreground uppercase tracking-widest">Lithium & Recycling Marketplace</p>
-              </div>
-            </div>
-          </div>
-          <div className="space-y-8">
-            <div>
-              <h2 className="text-4xl font-bold leading-tight mb-4">
-                The Global Authority in<br />
-                <span className="text-gradient-primary">Lithium & Recycling</span>
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-md">
-                The world's leading institutional marketplace for primary lithium procurement and advanced battery recycling.
-              </p>
-            </div>
-            <div className="space-y-4">
-              {features.map((feature) => (
-                <div key={feature.title} className="flex items-start gap-4 p-4 rounded-xl bg-card/40 backdrop-blur-sm border border-border/30">
-                  <div className="p-2 rounded-lg bg-primary/10"><feature.icon className="h-5 w-5 text-primary" /></div>
-                  <div>
-                    <h3 className="font-semibold text-sm">{feature.title}</h3>
-                    <p className="text-sm text-muted-foreground">{feature.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="pt-8"><p className="text-xs text-muted-foreground">Trusted by leading battery manufacturers and mining operations worldwide</p></div>
-        </div>
-      </div>
+      </aside>
 
       {/* Right Panel - Login Form */}
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-md">
-          <div className="lg:hidden flex items-center justify-center gap-3 mb-12">
-            <div className="p-3 rounded-xl bg-gradient-gold"><Sparkles className="h-6 w-6 text-accent-foreground" /></div>
-            <div>
-              <h1 className="text-xl font-bold">LithiumBuy</h1>
-              <p className="text-xs text-muted-foreground uppercase tracking-widest">Lithium & Recycling</p>
-            </div>
-          </div>
+          <Link to="/" className="lb-display mb-10 block text-2xl lg:hidden">LithiumBuy</Link>
 
-          <div className="glass-panel rounded-2xl p-8 space-y-6">
+          <div className="space-y-6">
             {isUpdatePasswordMode ? (
               <>
                 <div className="text-center space-y-2">
@@ -295,12 +224,12 @@ export default function Auth() {
               </>
             ) : (
               <>
-                <div className="text-center space-y-2">
-                  <h2 className="text-2xl font-bold">
-                    {isResetMode ? 'Reset Password' : isSignUp ? 'Create Account' : 'Welcome Back'}
-                  </h2>
+                <div className="space-y-2">
+                  <h1 className="lb-display text-3xl">
+                    {isResetMode ? 'Reset your password' : isSignUp ? 'Create an account' : 'Sign in'}
+                  </h1>
                   <p className="text-muted-foreground">
-                    {isResetMode ? 'Enter your email to receive a reset link' : isSignUp ? 'Enter your details to get started' : 'Sign in to the Lithium & Recycling console'}
+                    {isResetMode ? 'Enter your email to receive a reset link' : isSignUp ? 'Enter your details to get started' : 'Good to see you again.'}
                   </p>
                 </div>
 
@@ -318,11 +247,11 @@ export default function Auth() {
                         onBlur={() => setEmailTouched(true)}
                         required
                         disabled={anyLoading}
-                        className={`h-11 pr-10 ${emailTouched && email ? (emailValid ? 'border-green-500 focus-visible:ring-green-500' : 'border-destructive focus-visible:ring-destructive') : ''}`}
+                        className={`h-11 pr-10 ${emailTouched && email ? (emailValid ? 'border-emerald-700 focus-visible:ring-emerald-700' : 'border-destructive focus-visible:ring-destructive') : ''}`}
                       />
                       {emailTouched && email && (
                         <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                          {emailValid ? <CheckCircle2 className="h-4 w-4 text-green-500" /> : <XCircle className="h-4 w-4 text-destructive" />}
+                          {emailValid ? <CheckCircle2 className="h-4 w-4 text-emerald-700" /> : <XCircle className="h-4 w-4 text-destructive" />}
                         </div>
                       )}
                     </div>
@@ -366,7 +295,7 @@ export default function Auth() {
                             <div className="flex-1 h-1.5 rounded-full bg-secondary overflow-hidden">
                               <div className={`h-full rounded-full transition-all ${passwordStrength.color}`} style={{ width: `${passwordStrength.value}%` }} />
                             </div>
-                            <span className={`text-xs font-medium ${passwordStrength.value <= 33 ? 'text-destructive' : passwordStrength.value <= 66 ? 'text-yellow-500' : 'text-green-500'}`}>
+                            <span className={`text-xs font-medium ${passwordStrength.value <= 33 ? 'text-destructive' : passwordStrength.value <= 66 ? 'text-amber-800' : 'text-emerald-700'}`}>
                               {passwordStrength.label}
                             </span>
                           </div>
@@ -379,7 +308,7 @@ export default function Auth() {
                     {loadingStates.form ? (
                       <><Loader2 className="h-4 w-4 mr-2 animate-spin" />{isResetMode ? 'Sending...' : isSignUp ? 'Creating account...' : 'Signing in...'}</>
                     ) : (
-                      isResetMode ? 'Send Reset Link' : isSignUp ? 'Create Account' : 'Sign In'
+                      isResetMode ? 'Send reset link' : isSignUp ? 'Create account' : 'Sign in'
                     )}
                   </Button>
                 </form>
@@ -389,8 +318,8 @@ export default function Auth() {
                   <>
                     <div className="relative">
                       <div className="absolute inset-0 flex items-center"><Separator className="w-full" /></div>
-                      <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                      <div className="relative flex justify-center text-sm">
+                        <span className="bg-background px-2 text-muted-foreground">or</span>
                       </div>
                     </div>
 
@@ -407,16 +336,6 @@ export default function Auth() {
                   </>
                 )}
 
-                {/* Demo Account */}
-                {!isResetMode && (
-                  <div className="pt-2 border-t border-border/50">
-                    <p className="text-xs text-muted-foreground mb-2">{isSignUp ? 'Or use demo credentials:' : 'Quick access for testing:'}</p>
-                    <Button type="button" variant="outline" size="sm" onClick={handleDemoLogin} className="w-full text-xs" disabled={anyLoading}>
-                      {loadingStates.demo ? (<><Loader2 className="h-3 w-3 mr-2 animate-spin" />Connecting...</>) : 'Use Demo Account'}
-                    </Button>
-                  </div>
-                )}
-
                 <div className="text-center space-y-2">
                   {isResetMode ? (
                     <button type="button" onClick={() => setIsResetMode(false)} className="text-sm text-primary hover:underline" disabled={anyLoading}>Back to sign in</button>
@@ -429,19 +348,7 @@ export default function Auth() {
               </>
             )}
 
-            <div className="text-center pt-2">
-              <div className="flex items-center justify-center gap-6 text-muted-foreground">
-                <div className="flex items-center gap-2 text-xs"><Shield className="h-3.5 w-3.5" /><span>Secure</span></div>
-                <div className="flex items-center gap-2 text-xs"><Zap className="h-3.5 w-3.5" /><span>Fast</span></div>
-              </div>
-            </div>
           </div>
-
-          <p className="text-center text-xs text-muted-foreground mt-8">
-            By signing in, you agree to our{' '}
-            <a href="#" className="text-primary hover:underline">Terms of Service</a>{' '}and{' '}
-            <a href="#" className="text-primary hover:underline">Privacy Policy</a>
-          </p>
         </div>
       </div>
     </div>

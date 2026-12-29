@@ -40,7 +40,7 @@ export function WelcomeModal() {
           </div>
           <DialogTitle className="text-2xl">Welcome to LithiumBuy! 🎉</DialogTitle>
           <DialogDescription className="text-base">
-            You've joined the world's leading B2B marketplace for lithium procurement and battery recycling. 
+            Your account is ready.
             Let's get you started with a quick tour of the platform.
           </DialogDescription>
         </DialogHeader>

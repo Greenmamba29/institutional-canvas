@@ -1,11 +1,11 @@
 {
-  "name": "LithiumBuy - Verified Lithium Marketplace",
+  "name": "LithiumBuy",
   "short_name": "LithiumBuy",
-  "description": "AI-powered B2B marketplace for lithium suppliers and buyers",
+  "description": "An exchange for used battery packs, surplus cells and recycled battery material.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A1628",
-  "theme_color": "#0A7FFF",
+  "background_color": "#DDE1E2",
+  "theme_color": "#DDE1E2",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

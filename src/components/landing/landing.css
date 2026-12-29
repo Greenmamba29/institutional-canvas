@@ -1,0 +1,81 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+/* Public pages: nickel ground, graphite ink, and the carmine of a lithium flame.
+   Overrides the app's dark tokens so shared controls follow along. */
+.lb-public {
+  --lb-paper: 190 14% 95%;
+  --lb-graphite: 196 16% 13%;
+  --background: 192 12% 88%;
+  --foreground: 196 20% 11%;
+  --card: 190 14% 95%;
+  --card-foreground: 196 20% 11%;
+  --popover: 190 14% 97%;
+  --popover-foreground: 196 20% 11%;
+  --primary: 350 82% 38%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 192 10% 80%;
+  --secondary-foreground: 196 20% 11%;
+  --muted: 192 10% 82%;
+  --muted-foreground: 196 12% 29%;
+  --accent: 192 10% 80%;
+  --accent-foreground: 196 20% 11%;
+  --border: 194 9% 62%;
+  --input: 194 9% 48%;
+  --ring: 350 82% 38%;
+  --destructive: 12 80% 36%;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  font-feature-settings: normal;
+}
+
+.lb-public .lb-display {
+  font-stretch: 112%;
+  font-weight: 720;
+  letter-spacing: -0.028em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.lb-section {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+  scroll-margin-top: 3.5rem;
+}
+
+.lb-btn {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  padding: 0 1.5rem;
+  border-radius: 4px;
+  font-weight: 650;
+  transition: background-color 0.15s, color 0.15s;
+}
+.lb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.lb-btn-solid { background: hsl(var(--primary)); color: #fff; }
+.lb-btn-solid:hover { background: hsl(350 82% 31%); }
+.lb-btn-line { box-shadow: inset 0 0 0 2px hsl(var(--foreground)); }
+.lb-btn-line:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.lb-btn-paper { background: hsl(var(--lb-paper)); color: hsl(var(--lb-graphite)); }
+.lb-btn-paper:hover:not(:disabled) { background: #fff; }
+
+.lb-public :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.lb-public #estimate :is(button, input, select):focus-visible { outline-color: #fff; }
+
+.lb-field { display: grid; gap: 0.5rem; align-content: start; font-weight: 500; }
+.lb-field :is(input:not([type='range']), select, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.75rem;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  font-size: 1.0625rem;
+}
+.lb-field textarea::placeholder { color: hsl(var(--muted-foreground)); }
+.lb-field select option { color: #111; }
+.lb-field input[type='range'] { width: 100%; height: 2rem; accent-color: hsl(var(--lb-paper)); }

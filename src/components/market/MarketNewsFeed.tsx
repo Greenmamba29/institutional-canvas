@@ -4,12 +4,6 @@ import { ExternalLink, TrendingUp, TrendingDown, Minus, Lock } from 'lucide-reac
 import { Button } from '@/components/ui/button';
 import { formatDistanceToNow } from 'date-fns';
 
-const TEASER_HEADLINES = [
-  'Lithium carbonate prices stabilize amid shifting demand signals from EV sector',
-  'DOE announces $2.4B in critical mineral supply chain grants for 2026',
-  'Chilean lithium output hits record high — impact on global spot markets',
-];
-
 export function MarketNewsFeed() {
   const { data: news, isLoading } = useNews();
   const { hasPriceAccess, isTeaser } = useMarketAccess();
@@ -46,10 +40,10 @@ export function MarketNewsFeed() {
           <span className="text-[10px] text-muted-foreground">AI-Curated</span>
         </div>
         <div className="space-y-3 select-none">
-          {TEASER_HEADLINES.map((headline, i) => (
-            <div key={i} className={i > 0 ? 'blur-sm' : ''}>
-              <p className="text-xs font-medium line-clamp-2">{headline}</p>
-              <p className="text-[10px] text-muted-foreground mt-1">Market Wire • just now</p>
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="space-y-1.5" aria-hidden>
+              <div className="h-3 w-full rounded bg-muted" />
+              <div className="h-3 w-2/3 rounded bg-muted" />
             </div>
           ))}
         </div>

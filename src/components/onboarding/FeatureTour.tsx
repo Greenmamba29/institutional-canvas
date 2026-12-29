@@ -37,7 +37,7 @@ const features: Feature[] = [
     icon: <ShoppingCart className="h-8 w-8" />,
     forRoles: ['buyer', 'soe', 'admin'],
     benefits: [
-      'Browse 500+ verified suppliers',
+      'Browse supplier profiles',
       'Real-time market pricing',
       'Compare specs side-by-side',
     ],

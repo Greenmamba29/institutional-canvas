@@ -73,7 +73,8 @@ const AppContent = () => {
   const { isLoading: authLoading } = useAuth();
   const { isLoading: orgLoading } = useOrganization();
 
-  if (authLoading || orgLoading) {
+  // The front page does not depend on the session, so never hold it behind the loader.
+  if ((authLoading || orgLoading) && window.location.pathname !== '/') {
     return <LoadingScreen message="Initializing LithiumBuy..." />;
   }
 
